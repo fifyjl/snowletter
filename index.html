@@ -9,7 +9,7 @@ nav{position:absolute;right:max(3.3vw,env(safe-area-inset-right));top:max(3.8vh,
 @media(max-aspect-ratio:4/5){.greeting{right:0;width:100%;text-align:center;bottom:5.2%}.greeting h1{font-size:clamp(51px,13vw,85px)}.greeting p{margin-top:7px}.greeting .to{margin-bottom:6px;font-size:10px}.greeting .from{margin-top:5px}nav{top:18px;right:16px}}
 </style>
 <main><canvas id="scene" role="img" aria-label="给小小蔡的雪中信，来自阮阮：蓝调暮色里的银杉，金色与冰蓝的彩球、盘旋的光带、金色星星与雪地里的礼物。"></canvas>
-<nav aria-label="动画与下载"><button id="replay">↻ 重播</button><button id="snow" aria-pressed="false" aria-label="更大的雪">雪 +</button><a id="source" href="" download="snowletter-for-xiaoxiaocai.html" lang="zh-CN">下载源码</a></nav>
+<nav aria-label="动画控制"><button id="replay">↻ 重播</button></nav>
 <div class="greeting"><div class="to">FOR 小小蔡</div><h1>Merry Christmas</h1><p>这一场雪，专门寄给你 · 2026</p><div class="from">FROM 阮阮</div></div></main>
 <script>
 'use strict';
@@ -143,7 +143,7 @@ function star(c,x,y,t){
  const g=c.createLinearGradient(x-220,y,x+220,y);g.addColorStop(0,'#d7edff00');g.addColorStop(.47,'#ddefff44');g.addColorStop(.5,'#fff8d7be');g.addColorStop(1,'#d7edff00');c.fillStyle=g;c.fillRect(x-220,y,440,.8);
 }
 const score=[
- 'const recipient = "小小蔡";','const sender = "阮阮";','const season = "Christmas 2026";','','',
+ 'const recipient = "小小蔡";','const sender = "阮阮";','const next = "期待下次见面";','const season = "Christmas 2026";','','',
  'function growFir(seed) {','  const fir = root(seed);','  for (const bud of fir) {','    branch(bud).open();','  }','  return fir;','}','','',
  'const frost = new Frost();','for (const tip of needles) {','  frost.settle(tip, {','    tint: "moon silver",','    weight: 0.08','  });','}','','',
  'function windLights(fir) {','  const silk = spiral(fir);','  silk.wind("ice blue");','  silk.wind("pale gold");','  silk.follow(starlight);','}','','',
@@ -223,6 +223,5 @@ function draw(ms){
 }
 function redraw(){cancelAnimationFrame(raf);setup();setCode();draw(performance.now())}
 document.querySelector('#replay').onclick=()=>{manual=true;start=performance.now();cancelAnimationFrame(raf);draw(start)};
-document.querySelector('#snow').onclick=e=>{many=!many;e.currentTarget.setAttribute('aria-pressed',String(many));cancelAnimationFrame(raf);draw(performance.now())};
 new ResizeObserver(redraw).observe(canvas);motion.addEventListener('change',()=>{manual=false;redraw()});document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden)draw(performance.now())});redraw();
 </script></html>
