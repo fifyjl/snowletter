@@ -148,7 +148,7 @@ const score=[
  'const frost = new Frost();','for (const tip of needles) {','  frost.settle(tip, {','    tint: "moon silver",','    weight: 0.08','  });','}','','',
  'function windLights(fir) {','  const silk = spiral(fir);','  silk.wind("ice blue");','  silk.wind("pale gold");','  silk.follow(starlight);','}','','',
  'const snow = field("night");','snow.drift({','  wind: 0.12,','  depth: "far to near"','});','snow.reflect(theStar);','','',
- 'const letter = new Snowletter({','  to: recipient,','  from: sender,','  wish: "这一场雪，专门寄给你",','  bless: "愿你被温柔照亮"','});','letter.deliver(starlight);','',''
+ 'const letter = new Snowletter({','  to: recipient,','  from: sender,','  wish: "这一场雪，专门寄给你",','  bless: "愿你被温柔照亮",','  next: "期待下次见面"','});','letter.deliver(starlight);','',''
 ];
 let codeSheet,codeLeft,codeTop,codeWidth,codeHeight,leading,cycle;
 function setCode(){
