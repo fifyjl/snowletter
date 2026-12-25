@@ -10,7 +10,7 @@ nav{position:absolute;right:max(3.3vw,env(safe-area-inset-right));top:max(3.8vh,
 </style>
 <main><canvas id="scene" role="img" aria-label="给小小蔡的雪中信，来自阮阮：蓝调暮色里的银杉，金色与冰蓝的彩球、盘旋的光带、金色星星与雪地里的礼物。"></canvas>
 <nav aria-label="动画控制"><button id="replay">↻ 重播</button></nav>
-<div class="greeting"><div class="to">FOR 小小蔡</div><h1>Merry Christmas</h1><p>这一场雪，专门寄给你 · 2026</p><div class="from">FROM 阮阮</div></div></main>
+<div class="greeting"><div class="to">FOR 小小蔡</div><h1>Merry Christmas</h1><p>期待下次见面</p><div class="from">FROM 阮阮</div></div></main>
 <script>
 'use strict';
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false});
@@ -166,8 +166,8 @@ function setCode(){
  }
  c.globalCompositeOperation='destination-in';const fade=c.createLinearGradient(codeWidth*.72,0,codeWidth,0);fade.addColorStop(0,'white');fade.addColorStop(1,'transparent');c.fillStyle=fade;c.fillRect(0,0,codeWidth,cycle);
 }
-function drawCode(t){
- const offset=(leading*2+t*leading/4.6)%cycle;
+function drawCode(){
+ const offset=0;
  ctx.save();ctx.translate(codeLeft,codeTop);
  for(let y=0;y<codeHeight;){
   const src=(offset+y)%cycle, row=src%leading,span=Math.min(leading-row,codeHeight-y,cycle-src);
@@ -187,7 +187,7 @@ function couriers(t){
    // Depart from a visible line and land at this specific branch's root.
    const row=Math.max(1,Math.floor(codeHeight/leading)-4);
    const sourceX=(codeLeft+codeWidth*(.1+.43*j.lane)-X)/S;
-   const sourceY=(codeTop+(2+j.row%row)*leading-((leading*2+(b.birth-j.travel)*leading/4.6)%leading)-Y)/S;
+   const sourceY=(codeTop+(2+j.row%row)*leading-Y)/S;
    x=sourceX*(1-f);y=sourceY+(b.y-sourceY)*f-30*Math.sin(Math.PI*f);alpha=sm((age+j.travel)/.22);
   }else{[x,y]=onBranch(b,clamp(age/b.duration));alpha=1-sm((age-b.duration)/.22)}
   ctx.globalAlpha=.85*alpha;flare(ctx,x,y,2.1,'#e6f3ff');
@@ -197,7 +197,7 @@ function couriers(t){
 function draw(ms){
  const t=motion.matches&&!manual?12:(ms-start)/1000,clock=t;
  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.drawImage(back,0,0);ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
- drawCode(t);ctx.save();ctx.translate(X,Y);ctx.scale(S,S);
+ drawCode();ctx.save();ctx.translate(X,Y);ctx.scale(S,S);
  const fireworks=compact?[[-150,166,29],[160,270,36],[-132,364,21]]:[[-257,96,41],[Math.min(447,(W-X)/S-58),191,51],[-368,280,33]];
  for(let k=0;k<3;k++){const [x,y,r]=fireworks[k],u=(t*.12+k*.37+.15)%1;if(u>.88)continue;
  for(const [dx,dy,h] of bursts[k]){const rad=r*(.22+.9*Math.sin(u*1.3))*(.94+.09*h),px=x+dx*rad,py=y+dy*rad+12*u*u;
